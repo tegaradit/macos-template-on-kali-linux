@@ -75,17 +75,4 @@ bash ~/Projects/liquid-glass/setup.sh --restore && exec zsh
 - **Logo Linux/Tux di kiri topbar:** Klik Kanan ikon kiri → **Properties** → **Icon** → cari `linux` atau `start-here`.
 - **Browser agar sudut paling native:** matikan *Title Bar* di Firefox / *Use system title bar and borders* di Chrome/Chromium.
 
-## Cara Upload ke GitHub
 
-```bash
-cd ~/Projects/liquid-glass
-gh repo create kali-liquid-glass --public --source=. --remote=origin --push
-```
-
-Atau tanpa `gh` CLI (buat repo kosong dulu di GitHub, lalu):
-
-```bash
-cd ~/Projects/liquid-glass
-git remote add origin https://github.com/tegaradit/macos-template-on-kali-linux.git
-git push -u origin main
-```
