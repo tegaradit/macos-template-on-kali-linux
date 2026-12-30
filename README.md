@@ -5,7 +5,7 @@ Satu perintah untuk mengubah desktop **Kali Linux / Debian (XFCE + X11)** menjad
 ## One-Command Install
 
 ```bash
-git clone https://github.com/<USERNAME>/<REPO>.git ~/Projects/liquid-glass && bash ~/Projects/liquid-glass/setup.sh
+git clone https://github.com/tegaradit/macos-template-on-kali-linux.git ~/Projects/liquid-glass && bash ~/Projects/liquid-glass/setup.sh
 ```
 
 Atau jika sudah ada di folder lokal:
@@ -86,6 +86,6 @@ Atau tanpa `gh` CLI (buat repo kosong dulu di GitHub, lalu):
 
 ```bash
 cd ~/Projects/liquid-glass
-git remote add origin https://github.com/<USERNAME>/<REPO>.git
+git remote add origin https://github.com/tegaradit/macos-template-on-kali-linux.git
 git push -u origin main
 ```
