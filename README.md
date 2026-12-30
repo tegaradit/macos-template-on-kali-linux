@@ -32,6 +32,7 @@ bash ~/Projects/liquid-glass/setup.sh
 | `--skip-dock` | Lewati instalasi dock bawah |
 | `--skip-spotlight` | Lewati instalasi Spotlight |
 | `--skip-tiler` | Lewati instalasi Visual Window Tiler (`Super + Z`) |
+| `--skip-island` | Lewati instalasi Dynamic Island |
 | `--skip-terminal` | Lewati konfigurasi transparansi terminal |
 | `--skip-prompt` | Lewati penggantian prompt terminal `>` |
 | `--restore` | Kembalikan semua pengaturan ke semula |
@@ -59,6 +60,7 @@ bash ~/Projects/liquid-glass/setup.sh --restore && exec zsh
 - `install-zoom-dock.sh` — Dock animasi zoom & pin (**Plank Reloaded** / **Cairo-Dock**)
 - `customize-topbar.sh` — Pembersihan & ukuran panel atas XFCE
 - `install-spotlight.sh` — Launcher pencarian ala Spotlight (**Rofi**)
+- `install-dynamic-island.sh` — **Dynamic Island** di tengah atas (hover animasi, media playerctl, volume, aksi cepat)
 - `install-window-tiler.sh` — Visual Window Tiler (`Super + Z` dengan gambar layout & hover preview + `Super + Panah`)
 - `style-terminal.sh` — Transparansi **QTerminal** & **xfce4-terminal**
 - `style-prompt-mac.sh` — Prompt `>` ala macOS (`--restore` untuk kembali ke Kali)

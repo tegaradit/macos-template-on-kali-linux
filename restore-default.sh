@@ -18,9 +18,12 @@ rm -f "$HOME/.config/autostart/picom-liquid-glass.desktop" \
       "$HOME/.config/autostart/plank-dock.desktop" \
       "$HOME/.config/autostart/cairo-dock.desktop"
 
-echo "[2/5] Menghapus Spotlight & Window Tiler..."
+echo "[2/5] Menghapus Spotlight, Dynamic Island & Window Tiler..."
 if [ -f "$SCRIPT_DIR/remove-spotlight.sh" ]; then
   bash "$SCRIPT_DIR/remove-spotlight.sh" || true
+fi
+if [ -f "$SCRIPT_DIR/install-dynamic-island.sh" ]; then
+  bash "$SCRIPT_DIR/install-dynamic-island.sh" --restore || true
 fi
 rm -f "$HOME/.local/bin/liquid-tile" "$HOME/.local/bin/liquid-tile-picker"
 for key in "<Super>z" "<Alt>z" "<Super>Left" "<Super>Right" "<Super>Up" "<Super>Down"; do

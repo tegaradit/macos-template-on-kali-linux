@@ -18,6 +18,7 @@ PREFER_CAIRO=0
 SKIP_DOCK=0
 SKIP_SPOTLIGHT=0
 SKIP_TILER=0
+SKIP_ISLAND=0
 SKIP_TERMINAL=0
 SKIP_PROMPT=0
 DO_RESTORE=0
@@ -38,6 +39,7 @@ for arg in "$@"; do
     --skip-dock) SKIP_DOCK=1 ;;
     --skip-spotlight) SKIP_SPOTLIGHT=1 ;;
     --skip-tiler) SKIP_TILER=1 ;;
+    --skip-island) SKIP_ISLAND=1 ;;
     --skip-terminal) SKIP_TERMINAL=1 ;;
     --skip-prompt) SKIP_PROMPT=1 ;;
     --restore) DO_RESTORE=1 ;;
@@ -63,6 +65,7 @@ Options:
   --skip-dock            Lewati instalasi dock bawah
   --skip-spotlight       Lewati instalasi Spotlight
   --skip-tiler           Lewati instalasi Visual Window Tiler (Super+Z)
+  --skip-island          Lewati instalasi Dynamic Island
   --skip-terminal        Lewati pengaturan transparansi terminal
   --skip-prompt          Lewati pengaturan prompt '>' ala macOS
   --restore              Kembalikan semua tampilan ke semula
@@ -113,6 +116,12 @@ TOPBAR_ARGS=("--size=${TOPBAR_SIZE}" "--icon-size=${TOPBAR_ICON_SIZE}")
 [ "$KEEP_AUDIO" -eq 1 ] && TOPBAR_ARGS+=("--keep-audio")
 bash "$SCRIPT_DIR/customize-topbar.sh" "${TOPBAR_ARGS[@]}"
 
+if [ "$SKIP_ISLAND" -eq 0 ]; then
+  echo ""
+  echo ">>> [D2] Memasang Dynamic Island (tengah atas layar)"
+  bash "$SCRIPT_DIR/install-dynamic-island.sh" "--${MODE}"
+fi
+
 if [ "$SKIP_SPOTLIGHT" -eq 0 ]; then
   echo ""
   echo ">>> [E] Memasang Spotlight Search (Rofi Liquid Glass)"
@@ -148,7 +157,8 @@ Langkah terakhir:
 1. Terapkan prompt '>' di terminal:     exec zsh
 2. Restart QTerminal (jika pakai):      tutup semua jendela QTerminal lalu buka lagi
 3. Spotlight search:                    tekan ${SHORTCUT_FLAG#--}
-4. Bagi layar visual (hover preview):   tekan Super+Z (atau Super+Panah Kiri/Kanan/Atas/Bawah)
-5. Pin app ke dock:                     buka app -> klik kanan di dock -> Keep in Dock
-6. Kembalikan semua ke semula:          bash "$SCRIPT_DIR/setup.sh" --restore
+4. Dynamic Island:                      hover pill di tengah atas layar
+5. Bagi layar visual (hover preview):   tekan Super+Z (atau Super+Panah Kiri/Kanan/Atas/Bawah)
+6. Pin app ke dock:                     buka app -> klik kanan di dock -> Keep in Dock
+7. Kembalikan semua ke semula:          bash "$SCRIPT_DIR/setup.sh" --restore
 EOF
